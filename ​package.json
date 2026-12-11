@@ -1,0 +1,7 @@
+{
+  "name": "fotima-cv",
+  "version": "1.0.0",
+  "dependencies": {
+    "mysql2": "^3.12.0"
+  }
+}
