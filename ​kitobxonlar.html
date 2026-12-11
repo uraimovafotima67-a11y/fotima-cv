@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salom, kitobxonlar!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f3f8ff 0%, #fff4f8 50%, #eef6ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --primary-pink: #e57399;
+            --soft-pink: #fce8ef;
+            --primary-blue: #5b9bd5;
+            --soft-blue: #e8f2fc;
+            --text-dark: #2d3142;
+            --text-muted: #646a7d;
+            --border-color: rgba(229, 115, 153, 0.22);
+            --shadow: 0 12px 35px rgba(91, 155, 213, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            line-height: 1.65;
+            padding: 30px 20px 50px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1020px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            background: rgba(255, 255, 255, 0.88);
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 5px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            gap: 4px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            color: #fff;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .hero-card h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-card p { max-width: 680px; margin: 0 auto; color: var(--text-muted); }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--soft-pink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i { color: var(--primary-pink); }
+
+        .form-group { margin-bottom: 14px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(91, 155, 213, 0.28);
+            background: #fafcff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-group textarea { min-height: 85px; resize: vertical; }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--primary-blue);
+            min-height: 20px;
+        }
+
+        .book-list { display: flex; flex-direction: column; gap: 16px; }
+
+        .book-item {
+            background: #fafcff;
+            border: 1px solid var(--soft-blue);
+            border-radius: 18px;
+            padding: 18px 20px;
+        }
+
+        .book-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .book-title { font-size: 1.05rem; font-weight: 700; }
+
+        .book-reader {
+            background: var(--soft-pink);
+            color: #b84a70;
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .book-author {
+            font-size: 0.88rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .book-note { font-size: 0.9rem; color: var(--text-muted); }
+
+        @media (max-width: 820px) {
+            .content-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-i18n="backCv">CV sahifasiga qaytish</span>
+        </a>
+
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">O‘zbek</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+            <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">Русский</button>
+        </div>
+    </div>
+
+    <header class="hero-card">
+        <h1 data-i18n="heroTitle">Salom, kitobxonlar!</h1>
+        <p data-i18n="heroDesc">Mutolaa olamiga xush kelibsiz! Bu sahifada o‘qigan va sevimli kitoblarimiz bilan bo‘lishamiz hamda yangi tavsiyalar qoldiramiz.</p>
+    </header>
+
+    <div class="content-grid">
+        <section class="card">
+            <h2 class="card-title"><i class="fa-solid fa-feather-pointed"></i> <span data-i18n="formTitle">Kitob qo‘shish</span></h2>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label for="readerName" data-i18n="lblReader">Ismingiz</label>
+                    <input type="text" id="readerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookTitle" data-i18n="lblBook">Kitob nomi</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor" data-i18n="lblAuthor">Muallif</label>
+                    <input type="text" id="bookAuthor">
+                </div>
+                <div class="form-group">
+                    <label for="bookNote" data-i18n="lblNote">Qisqa taassurot</label>
+                    <textarea id="bookNote" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="btnAdd">Bazaga qo‘shish</button>
+                <div class="status-msg" id="statusMsg"></div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title"><i class="fa-solid fa-book-open"></i> <span data-i18n="listTitle">Tavsiya etilgan kitoblar</span></h2>
+            <div class="book-list" id="bookList"></div>
+        </section>
+    </div>
+</div>
+
+<script>
+    const API_URL = '/api/books';
+
+    const translations = {
+        uz: {
+            backCv: "CV sahifasiga qaytish",
+            heroTitle: "Salom, kitobxonlar!",
+            heroDesc: "Mutolaa olamiga xush kelibsiz! Bu sahifada o‘qigan va sevimli kitoblarimiz bilan bo‘lishamiz hamda yangi tavsiyalar qoldiramiz.",
+            formTitle: "Kitob qo‘shish",
+            lblReader: "Ismingiz",
+            lblBook: "Kitob nomi",
+            lblAuthor: "Muallif",
+            lblNote: "Qisqa taassurot",
+            btnAdd: "Bazaga qo‘shish",
+            listTitle: "Tavsiya etilgan kitoblar",
+            loading: "Bazadan yuklanmoqda...",
+            empty: "Hozircha kitoblar yo‘q. Birinchi bo‘lib qo‘shing!",
+            saved: "Kitob bazaga saqlandi!",
+            errorLoad: "Bazadan ma’lumot olishda xatolik.",
+            errorSave: "Bazaga yozishda xatolik yuz berdi."
+        },
+        en: {
+            backCv: "Back to CV",
+            heroTitle: "Hello, Readers!",
+            heroDesc: "Welcome to the world of reading! Here we share our favorite and recently read books and leave new recommendations.",
+            formTitle: "Add a Book",
+            lblReader: "Your name",
+            lblBook: "Book title",
+            lblAuthor: "Author",
+            lblNote: "Short impression",
+            btnAdd: "Save to database",
+            listTitle: "Recommended Books",
+            loading: "Loading from database...",
+            empty: "No books yet. Be the first to add one!",
+            saved: "Book saved to database!",
+            errorLoad: "Error loading data from database.",
+            errorSave: "Error saving to database."
+        },
+        ru: {
+            backCv: "Назад к резюме",
+            heroTitle: "Привет, читатели!",
+            heroDesc: "Добро пожаловать в мир чтения! Здесь мы делимся любимыми и прочитанными книгами и оставляем рекомендации.",
+            formTitle: "Добавить книгу",
+            lblReader: "Ваше имя",
+            lblBook: "Название книги",
+            lblAuthor: "Автор",
+            lblNote: "Краткий отзыв",
+            btnAdd: "Сохранить в базу",
+            listTitle: "Рекомендуемые книги",
+            loading: "Загрузка из базы...",
+            empty: "Книг пока нет. Добавьте первую!",
+            saved: "Книга сохранена в базу!",
+            errorLoad: "Ошибка загрузки данных из базы.",
+            errorSave: "Ошибка при сохранении в базу."
+        }
+    };
+
+    let currentLang = 'uz';
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    async function loadBooks() {
+        const listEl = document.getElementById('bookList');
+        const t = translations[currentLang];
+        listEl.innerHTML = `<p style="color: var(--text-muted);">${t.loading}</p>`;
+
+        try {
+            const res = await fetch(API_URL);
+            if (!res.ok) throw new Error('Network error');
+            const books = await res.json();
+
+            if (!books.length) {
+                listEl.innerHTML = `<p style="color: var(--text-muted);">${t.empty}</p>`;
+                return;
+            }
+
+            listEl.innerHTML = books.map(item => `
+                <article class="book-item">
+                    <div class="book-top">
+                        <div class="book-title">${escapeHtml(item.book_title)}</div>
+                        <span class="book-reader">${escapeHtml(item.reader_name)}</span>
+                    </div>
+                    ${item.author ? `<div class="book-author">${escapeHtml(item.author)}</div>` : ''}
+                    <p class="book-note">${escapeHtml(item.note)}</p>
+                </article>
+            `).join('');
+        } catch (err) {
+            listEl.innerHTML = `<p style="color: #b84a70;">${t.errorLoad}</p>`;
+        }
+    }
+
+    document.getElementById('bookForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const statusEl = document.getElementById('statusMsg');
+        const t = translations[currentLang];
+
+        const payload = {
+            reader_name: document.getElementById('readerName').value.trim(),
+            book_title: document.getElementById('bookTitle').value.trim(),
+            author: document.getElementById('bookAuthor').value.trim(),
+            note: document.getElementById('bookNote').value.trim()
+        };
+
+        try {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Save error');
+
+            statusEl.textContent = t.saved;
+            this.reset();
+            await loadBooks();
+        } catch (err) {
+            statusEl.textContent = t.errorSave;
+        }
+    });
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+        loadBooks();
+    }
+
+    loadBooks();
+</script>
+
+</body>
+</html>
